@@ -4,7 +4,7 @@ let callNumber = null;
 let currentCoords = "";
 
 const beep = new Audio(
-  "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+  "salamisound-2448919-alarm-sirene-einmal-heulen.mp3"
 );
 
 /* SOS Countdown */
@@ -125,3 +125,4 @@ function flashlight() {
   document.body.style.color = "black";
   setTimeout(() => location.reload(), 15000);
 }
+
