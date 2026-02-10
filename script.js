@@ -46,7 +46,12 @@ function callDirect(num) {
 }
 
 /* GPS – schnell & genau */
-if (navigator.geolocation) {
+function requestLocation() {
+  if (!navigator.geolocation) {
+    alert("Standort wird von diesem Gerät nicht unterstützt.");
+    return;
+  }
+
   navigator.geolocation.watchPosition(
     pos => {
       const lat = pos.coords.latitude.toFixed(6);
@@ -63,11 +68,25 @@ if (navigator.geolocation) {
       const link = document.getElementById("mapsLink");
       link.href = `https://maps.google.com/?q=${lat},${lon}`;
       link.classList.remove("hidden");
+
+      // ✅ Overlay ausblenden
+      document.getElementById("locationOverlay").style.display = "none";
     },
-    () => {},
-    { enableHighAccuracy:true, maximumAge:0, timeout:10000 }
+    err => {
+      // ❌ Standort nicht erlaubt → Overlay bleibt
+      document.getElementById("locationOverlay").style.display = "flex";
+    },
+    {
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: 10000
+    }
   );
 }
+
+/* Beim Laden direkt versuchen */
+requestLocation();
+
 
 /* Kompass */
 function enableCompass() {
@@ -125,4 +144,5 @@ function flashlight() {
   document.body.style.color = "black";
   setTimeout(() => location.reload(), 15000);
 }
+
 
